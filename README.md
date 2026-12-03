@@ -11,7 +11,7 @@ _One native window, one SQLite file, no server, no account_
 ![Windows](https://img.shields.io/badge/windows-9ec3e6?style=for-the-badge&logo=windows&logoColor=0c1a2b)
 ![macOS](https://img.shields.io/badge/macos-b9d4ee?style=for-the-badge&logo=apple&logoColor=0c1a2b)
 ![Linux](https://img.shields.io/badge/linux-d7e7f6?style=for-the-badge&logo=linux&logoColor=0c1a2b)
-[![MIT licence](https://img.shields.io/badge/mit_licence-ffe866?style=for-the-badge&logoColor=0c1a2b)](LICENSE)
+[![CC BY-NC licence](https://img.shields.io/badge/cc_by--nc_licence-ffe866?style=for-the-badge&logoColor=0c1a2b)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/Stiven-Gjekaj/HotDogStand?style=for-the-badge&label=release&labelColor=fff9c2&color=fff9c2)](https://github.com/Stiven-Gjekaj/HotDogStand/releases/latest)
 
 <p align="center">
@@ -189,5 +189,5 @@ Sans, is under the SIL Open Font Licence.
 
 ## License
 
-The code is MIT. See [LICENSE](LICENSE). The application uses Slint under the
+The code is under CC BY-NC 4.0. You can fork, change, and share it with credit, but not for a commercial purpose. See [LICENSE](LICENSE). The application uses Slint under the
 Slint Royalty-free Licence. See [TERMS.md](TERMS.md).

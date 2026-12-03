@@ -47,7 +47,7 @@ No account, no server, and no network means that nothing can stop this.
       CONTRIBUTING.md      how to help
       CHANGELOG.md         what each release changes
       TODO.md              what is not built yet
-      LICENSE              MIT
+      LICENSE              CC BY-NC 4.0
       Cargo.toml           the workspace
       rust-toolchain.toml
       assets/              the logo and the screenshots for the readme
@@ -309,7 +309,7 @@ refused.
 
 ## Slint and the licence
 
-The code of HotDogStand is MIT. Slint is available under the GPLv3, under the
+The code of HotDogStand is under CC BY-NC 4.0. Slint is available under the GPLv3, under the
 Slint Royalty-free Licence, and under a paid licence. HotDogStand uses the
 Royalty-free Licence. That licence permits a desktop application at no cost,
 and asks for credit to Slint. The About window gives that credit.
