@@ -30,7 +30,7 @@ cat <<EOF2
     "version": "${VERSION}",
     "description": "A ticket manager on your own computer, with the look of Windows 7",
     "homepage": "https://github.com/Stiven-Gjekaj/HotDogStand",
-    "license": "CC-BY-NC-4.0",
+    "license": "GPL-3.0-or-later",
     "notes": "HotDogStand keeps your tickets in %APPDATA%\\\\HotDogStand\\\\workspace.db. An uninstall does not remove them.",
     "architecture": {
         "64bit": {

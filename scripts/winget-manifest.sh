@@ -68,7 +68,7 @@ Publisher: Stiven Gjekaj
 PublisherUrl: https://github.com/Stiven-Gjekaj
 PackageName: HotDogStand
 PackageUrl: https://github.com/Stiven-Gjekaj/HotDogStand
-License: CC-BY-NC-4.0
+License: GPL-3.0-or-later
 LicenseUrl: https://github.com/Stiven-Gjekaj/HotDogStand/blob/main/LICENSE
 ShortDescription: A ticket manager on your own computer, with the look of Windows 7
 Description: HotDogStand keeps the tickets of a workspace in one SQLite file on your computer. It shows them in windows with the look of Windows 7, and exports them to JSON or CSV. It has no server and no account.
