@@ -82,6 +82,9 @@ export component ComboBox inherits Rectangle {
 
     focus := FocusScope {
         enabled: root.enabled;
+        // With the default, the first click only takes the focus, and the
+        // touch area below does not get it. The touch area takes the focus.
+        focus-on-click: false;
         key-pressed(event) => {
             if event.text == Key.UpArrow {
                 root.choose(root.current-index - 1);

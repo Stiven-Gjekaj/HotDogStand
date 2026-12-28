@@ -9,6 +9,8 @@ mod app;
 mod dialog;
 mod format;
 mod frame;
+#[cfg(test)]
+mod widget_tests;
 
 /// The code that Slint generates from the `.slint` files. It does not follow
 /// the lints of this project, so they stop at this module.
