@@ -330,6 +330,9 @@ says this to the person who uses it.
   that each release wrote with its own code. A test opens each workspace file
   and imports each export, and compares the data. This keeps the promise of
   1.0: each 1.x release opens the files of each earlier release.
+- A test of the controls clicks, drags, and scrolls them with the software
+  renderer of Slint, which needs no screen. See
+  `crates/hotdogstand/src/widget_tests.rs`.
 - The CI runs `cargo fmt --check`, `cargo clippy -- -D warnings`, and
   `cargo test` on Linux, macOS, and Windows.
 - A smoke test, `scripts/smoke_test.py`, starts the application with the
