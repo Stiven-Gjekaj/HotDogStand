@@ -268,7 +268,7 @@ export component TicketWindow inherits AppWindow {
                                 border-color: Theme.field-border;
                                 background: Theme.content;
                                 clip: true;
-                                ScrollArea {
+                                preview-area := ScrollArea {
                                     x: 1px;
                                     y: 1px;
                                     width: parent.width - 2px;
@@ -277,7 +277,7 @@ export component TicketWindow inherits AppWindow {
                                     rendered := StyledText {
                                         x: 6px;
                                         y: 5px;
-                                        width: parent.width - 12px;
+                                        width: parent.width - preview-area.bar-width - 12px;
                                         text: Markdown.render(root.description);
                                         default-color: Theme.text;
                                         default-font-family: Theme.font-family;
@@ -313,7 +313,7 @@ export component TicketWindow inherits AppWindow {
                                 height: parent.height - 2px;
                                 content-height: entries.preferred-height;
                                 entries := VerticalLayout {
-                                    width: parent.width;
+                                    width: parent.width - area.bar-width;
                                     padding: 6px;
                                     spacing: 2px;
                                     for entry in root.history: HistoryItem {
