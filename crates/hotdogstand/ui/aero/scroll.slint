@@ -80,15 +80,11 @@ export component ScrollBar inherits Rectangle {
         }
 
         thumb-touch := TouchArea {
-            property <length> start-value;
-            pointer-event(event) => {
-                if event.kind == PointerEventKind.down {
-                    self.start-value = root.value;
-                }
-            }
             moved => {
+                // The thumb follows the pointer, so this distance is only the
+                // part that the thumb has not moved yet.
                 if self.pressed && root.track > root.thumb-size {
-                    root.set-value(self.start-value + (self.mouse-y - self.pressed-y) * root.maximum / (root.track - root.thumb-size));
+                    root.set-value(root.value + (self.mouse-y - self.pressed-y) * root.maximum / (root.track - root.thumb-size));
                 }
             }
         }

@@ -139,3 +139,21 @@ fn the_thumb_follows_the_wheel_after_a_click_on_the_bar() {
     assert!(window.get_offset() > offset, "the content moves");
     assert_ne!(before, part(&window, bar), "the thumb moves");
 }
+
+#[test]
+fn the_way_of_a_drag_does_not_change_where_the_thumb_goes() {
+    let offset = |points: &[f32]| {
+        let window = show(ui::Scrolls::new, 100, 100);
+        press(&window, 92.0, 22.0);
+        for y in points {
+            move_to(&window, 92.0, *y);
+        }
+        window.get_offset()
+    };
+    let direct = offset(&[42.0]);
+    assert!(direct > 0.0);
+    for points in [&[27.0, 32.0, 37.0, 42.0][..], &[52.0, 32.0, 42.0]] {
+        let steps = offset(points);
+        assert!((direct - steps).abs() < 1.0, "{direct} and {steps}");
+    }
+}
