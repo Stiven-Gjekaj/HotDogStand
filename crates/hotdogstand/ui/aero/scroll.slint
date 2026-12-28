@@ -102,6 +102,10 @@ export component ScrollArea inherits Rectangle {
     // `parent.width` is the full width, with the bar.
     out property <length> visible-width: root.width - (root.maximum > 0 ? bar.width : 0px);
 
+    // The width of the bar. A text that wraps always leaves this room. Its
+    // height decides if there is a bar, so it cannot use `visible-width`.
+    out property <length> bar-width: bar.width;
+
     // The position of the content, which is the negative of the offset. It
     // is bound both ways to the flickable, so a scroll by the person and a
     // change by the parent both reach it.

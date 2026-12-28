@@ -122,7 +122,7 @@ export component TextArea inherits Rectangle {
         input := TextInput {
             x: 4px;
             y: 3px;
-            width: parent.width - 8px;
+            width: parent.width - area.bar-width - 8px;
             height: max(self.preferred-height, area.height - 6px);
             text <=> root.text;
             enabled: root.enabled;

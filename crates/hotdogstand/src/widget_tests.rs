@@ -12,7 +12,7 @@ use slint::{ComponentHandle, LogicalPosition, PhysicalSize, PlatformError};
 mod ui {
     #![allow(clippy::all, clippy::unwrap_used, clippy::expect_used)]
     slint::slint! {
-        import { Button, CheckBox, ComboBox, DetailsList, ScrollArea } from "../ui/aero/index.slint";
+        import { Button, CheckBox, ComboBox, DetailsList, ScrollArea, TextArea } from "../ui/aero/index.slint";
         import { TicketRow } from "../ui/types.slint";
 
         export component Clicks inherits Window {
@@ -49,6 +49,13 @@ mod ui {
                 rows: root.count == 1 ? root.few : root.many;
                 current: 0;
             }
+        }
+
+        export component Texts inherits Window {
+            width: 200px;
+            height: 80px;
+            TextArea { width: 100%; height: 100%; text <=> root.text; }
+            in-out property <string> text;
         }
     }
 }
@@ -186,4 +193,13 @@ fn the_rows_of_a_list_end_at_the_scroll_bar() {
     let wide = show(ui::Lists::new, 200, 100);
     wide.set_count(8);
     assert!(part(&narrow, row) == part(&wide, row));
+}
+
+#[test]
+fn the_text_of_a_text_area_ends_at_the_scroll_bar() {
+    let window = show(ui::Texts::new, 200, 80);
+    window.set_text("mm ".repeat(200).into());
+    // The strip between the text and the bar.
+    let strip = part(&window, [178, 4, 4, 72]);
+    assert!(strip.iter().all(|color| *color == strip[0]));
 }
