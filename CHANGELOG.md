@@ -14,7 +14,14 @@ older one.
 
 ## Unreleased
 
-Nothing yet.
+### Corrections
+
+- The first click on a button, a check box, or a combo box works. Before, it
+  only took the focus, and the person clicked again.
+- The scroll thumb follows the mouse wheel after a click on the scroll bar.
+- The scroll thumb stays under the pointer during a drag.
+- The rows of a list, the text of a field with many lines, the preview, and
+  the history end at the scroll bar. Before, they went below it.
 
 ## 1.0.0 (2026-11-13)
 
