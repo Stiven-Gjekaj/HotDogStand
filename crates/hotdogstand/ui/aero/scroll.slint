@@ -98,6 +98,10 @@ export component ScrollArea inherits Rectangle {
     // How far the content is scrolled. A parent sets it to show a row.
     out property <length> offset: -root.position;
 
+    // The width that the scroll bar leaves for the content. Inside the area,
+    // `parent.width` is the full width, with the bar.
+    out property <length> visible-width: root.width - (root.maximum > 0 ? bar.width : 0px);
+
     // The position of the content, which is the negative of the offset. It
     // is bound both ways to the flickable, so a scroll by the person and a
     // change by the parent both reach it.
@@ -117,7 +121,7 @@ export component ScrollArea inherits Rectangle {
     flick := Flickable {
         x: 0;
         y: 0;
-        width: root.width - (root.maximum > 0 ? bar.width : 0);
+        width: root.visible-width;
         height: root.height;
         content-height: max(root.content-height, root.height);
         content-width: self.width;

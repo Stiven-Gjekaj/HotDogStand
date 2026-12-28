@@ -12,7 +12,8 @@ use slint::{ComponentHandle, LogicalPosition, PhysicalSize, PlatformError};
 mod ui {
     #![allow(clippy::all, clippy::unwrap_used, clippy::expect_used)]
     slint::slint! {
-        import { Button, CheckBox, ComboBox, ScrollArea } from "../ui/aero/index.slint";
+        import { Button, CheckBox, ComboBox, DetailsList, ScrollArea } from "../ui/aero/index.slint";
+        import { TicketRow } from "../ui/types.slint";
 
         export component Clicks inherits Window {
             width: 300px;
@@ -31,6 +32,23 @@ mod ui {
             background: #ffffff;
             out property <length> offset: area.offset;
             area := ScrollArea { width: 100px; height: 100px; content-height: 400px; }
+        }
+
+        export component Lists inherits Window {
+            in property <int> count;
+            height: 100px;
+            background: #ffffff;
+            property <TicketRow> sample: { cells: ["1", "A title"] };
+            property <[TicketRow]> few: [root.sample];
+            property <[TicketRow]> many: [root.sample, root.sample, root.sample, root.sample, root.sample, root.sample, root.sample, root.sample];
+            DetailsList {
+                width: 100%;
+                height: 100%;
+                titles: ["Number", "Title"];
+                widths: [50px, 50px];
+                rows: root.count == 1 ? root.few : root.many;
+                current: 0;
+            }
         }
     }
 }
@@ -156,4 +174,16 @@ fn the_way_of_a_drag_does_not_change_where_the_thumb_goes() {
         let steps = offset(points);
         assert!((direct - steps).abs() < 1.0, "{direct} and {steps}");
     }
+}
+
+#[test]
+fn the_rows_of_a_list_end_at_the_scroll_bar() {
+    // A list with a bar has the same first row as a list with no bar that is
+    // 17 pixels less wide.
+    let row = [0, 25, 183, 20];
+    let narrow = show(ui::Lists::new, 183, 100);
+    narrow.set_count(1);
+    let wide = show(ui::Lists::new, 200, 100);
+    wide.set_count(8);
+    assert!(part(&narrow, row) == part(&wide, row));
 }
