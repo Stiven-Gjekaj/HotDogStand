@@ -12,7 +12,7 @@ use slint::{ComponentHandle, LogicalPosition, PhysicalSize, PlatformError};
 mod ui {
     #![allow(clippy::all, clippy::unwrap_used, clippy::expect_used)]
     slint::slint! {
-        import { Button, CheckBox, ComboBox } from "../ui/aero/index.slint";
+        import { Button, CheckBox, ComboBox, ScrollArea } from "../ui/aero/index.slint";
 
         export component Clicks inherits Window {
             width: 300px;
@@ -23,6 +23,14 @@ mod ui {
             Button { x: 0; y: 0; width: 80px; clicked => { root.count += 1; } }
             box := CheckBox { x: 100px; y: 0; width: 80px; text: "Check"; }
             combo := ComboBox { x: 200px; y: 0; width: 90px; model: ["One", "Two"]; }
+        }
+
+        export component Scrolls inherits Window {
+            width: 100px;
+            height: 100px;
+            background: #ffffff;
+            out property <length> offset: area.offset;
+            area := ScrollArea { width: 100px; height: 100px; content-height: 400px; }
         }
     }
 }
@@ -75,6 +83,19 @@ fn click(window: &impl ComponentHandle, x: f32, y: f32) {
     release(window, x, y);
 }
 
+/// The colors of a part of the window: x, y, width, and height.
+fn part(window: &impl ComponentHandle, area: [usize; 4]) -> Vec<[u8; 3]> {
+    slint::platform::update_timers_and_animations();
+    let picture = window.window().take_snapshot().expect("the window draws");
+    let [x, y, width, height] = area;
+    let row = picture.width() as usize;
+    let pixels = picture.as_slice();
+    (y..y + height)
+        .flat_map(|line| &pixels[line * row + x..line * row + x + width])
+        .map(|p| [p.r, p.g, p.b])
+        .collect()
+}
+
 #[test]
 fn the_first_click_on_a_button_works() {
     let window = show(ui::Clicks::new, 300, 200);
@@ -96,4 +117,25 @@ fn the_first_click_on_a_combo_box_opens_the_list() {
     // The second row of the list, below the box.
     click(&window, 220.0, 55.0);
     assert_eq!(window.get_chosen(), 1);
+}
+
+#[test]
+fn the_thumb_follows_the_wheel_after_a_click_on_the_bar() {
+    let bar = [83, 17, 17, 66];
+    let window = show(ui::Scrolls::new, 100, 100);
+    click(&window, 92.0, 92.0);
+    send(&window, WindowEvent::PointerExited);
+    let offset = window.get_offset();
+    let before = part(&window, bar);
+    send(
+        &window,
+        WindowEvent::PointerScrolled {
+            position: LogicalPosition::new(40.0, 50.0),
+            delta_x: 0.0,
+            delta_y: -150.0,
+        },
+    );
+    send(&window, WindowEvent::PointerExited);
+    assert!(window.get_offset() > offset, "the content moves");
+    assert_ne!(before, part(&window, bar), "the thumb moves");
 }

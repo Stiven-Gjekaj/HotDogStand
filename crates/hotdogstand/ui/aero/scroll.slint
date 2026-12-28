@@ -108,6 +108,10 @@ export component ScrollArea inherits Rectangle {
     property <length> position;
     property <length> maximum: max(0, root.content-height - root.height);
 
+    // The bar writes its own value when the person uses it, and that write
+    // removes a binding. This handler keeps the bar on the content.
+    changed position => { bar.value = -root.position; }
+
     public function scroll-to(value: length) {
         root.position = -clamp(value, 0, root.maximum);
     }
@@ -130,7 +134,6 @@ export component ScrollArea inherits Rectangle {
         y: 0;
         height: root.height;
         visible: root.maximum > 0;
-        value: -root.position;
         maximum: root.maximum;
         page-size: root.height;
         scrolled(v) => { root.scroll-to(v); }
