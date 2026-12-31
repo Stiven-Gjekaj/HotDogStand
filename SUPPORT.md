@@ -40,7 +40,7 @@ window. On macOS, it is also in the "View" menu.
 ## Ask a question or report a fault
 
 - Look through the
-  [issues](https://github.com/Stiven-Gjekaj/HotDogStand/issues) first.
+  [issues](https://github.com/ZeroWarnings/HotDogStand/issues) first.
 - Open a bug report for a fault, or a feature request for something new.
 
 Say which version or commit you used, which system you used, what you did, and

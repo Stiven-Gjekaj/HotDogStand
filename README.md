@@ -6,14 +6,14 @@
 
 _One native window, one SQLite file, no server, no account_
 
-[![Downloads](https://img.shields.io/github/downloads/Stiven-Gjekaj/HotDogStand/total?style=for-the-badge&label=downloads&labelColor=0c1a2b&color=ffe866&logo=github&logoColor=ffe866)](https://github.com/Stiven-Gjekaj/HotDogStand/releases)
+[![Downloads](https://img.shields.io/github/downloads/ZeroWarnings/HotDogStand/total?style=for-the-badge&label=downloads&labelColor=0c1a2b&color=ffe866&logo=github&logoColor=ffe866)](https://github.com/ZeroWarnings/HotDogStand/releases)
 ![Rust](https://img.shields.io/badge/rust-5b8fc7?style=for-the-badge&logo=rust&logoColor=0c1a2b)
 ![Slint](https://img.shields.io/badge/slint-7ca6d3?style=for-the-badge&logoColor=0c1a2b)
 ![Windows](https://img.shields.io/badge/windows-9ec3e6?style=for-the-badge&logo=windows&logoColor=0c1a2b)
 ![macOS](https://img.shields.io/badge/macos-b9d4ee?style=for-the-badge&logo=apple&logoColor=0c1a2b)
 ![Linux](https://img.shields.io/badge/linux-d7e7f6?style=for-the-badge&logo=linux&logoColor=0c1a2b)
 [![GPL-3.0 licence](https://img.shields.io/badge/gpl--3.0_licence-ffe866?style=for-the-badge&logoColor=0c1a2b)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/Stiven-Gjekaj/HotDogStand?style=for-the-badge&label=release&labelColor=fff9c2&color=fff9c2)](https://github.com/Stiven-Gjekaj/HotDogStand/releases/latest)
+[![Release](https://img.shields.io/github/v/release/ZeroWarnings/HotDogStand?style=for-the-badge&label=release&labelColor=fff9c2&color=fff9c2)](https://github.com/ZeroWarnings/HotDogStand/releases/latest)
 
 <p align="center">
   <a href="#overview"><b>Overview</b></a> |
@@ -114,7 +114,7 @@ You need [Rust](https://rustup.rs). The repository pins the version of the
 toolchain, and `rustup` installs it.
 
 ```
-git clone https://github.com/Stiven-Gjekaj/HotDogStand
+git clone https://github.com/ZeroWarnings/HotDogStand
 cd HotDogStand
 cargo run --release
 ```
@@ -128,8 +128,8 @@ With a package manager:
 
 | System | Command |
 | ------ | ------- |
-| macOS | `brew trust stiven-gjekaj/tap` then `brew install --cask stiven-gjekaj/tap/hotdogstand` |
-| Windows, Scoop | `scoop bucket add stiven-gjekaj https://github.com/Stiven-Gjekaj/scoop-bucket` then `scoop install stiven-gjekaj/hotdogstand` |
+| macOS | `brew trust zerowarnings/tap` then `brew install --cask zerowarnings/tap/hotdogstand` |
+| Windows, Scoop | `scoop bucket add zerowarnings https://github.com/ZeroWarnings/scoop-bucket` then `scoop install zerowarnings/hotdogstand` |
 | Windows, winget | `winget install Stiven-Gjekaj.HotDogStand`, after Microsoft accepts the package |
 
 No paid certificate signs the macOS app, so macOS asks before it opens it the
@@ -137,7 +137,7 @@ first time: open System Settings, then Privacy & Security, and choose Open
 Anyway.
 
 Or download the file for your system from the
-[latest release](https://github.com/Stiven-Gjekaj/HotDogStand/releases/latest).
+[latest release](https://github.com/ZeroWarnings/HotDogStand/releases/latest).
 
 | System | File | Install |
 | ------ | ---- | ------- |

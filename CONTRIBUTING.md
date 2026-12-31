@@ -35,7 +35,7 @@ way to do it before you write it.
 You need `rustup`. The repository pins the toolchain in
 `rust-toolchain.toml`, and `rustup` installs it the first time you build.
 
-    git clone https://github.com/Stiven-Gjekaj/HotDogStand
+    git clone https://github.com/ZeroWarnings/HotDogStand
     cd HotDogStand
     cargo run
 
