@@ -6,6 +6,7 @@
 
 _One native window, one SQLite file, no server, no account_
 
+[![Downloads](https://img.shields.io/github/downloads/Stiven-Gjekaj/HotDogStand/total?style=for-the-badge&label=downloads&labelColor=0c1a2b&color=ffe866&logo=github&logoColor=ffe866)](https://github.com/Stiven-Gjekaj/HotDogStand/releases)
 ![Rust](https://img.shields.io/badge/rust-5b8fc7?style=for-the-badge&logo=rust&logoColor=0c1a2b)
 ![Slint](https://img.shields.io/badge/slint-7ca6d3?style=for-the-badge&logoColor=0c1a2b)
 ![Windows](https://img.shields.io/badge/windows-9ec3e6?style=for-the-badge&logo=windows&logoColor=0c1a2b)
