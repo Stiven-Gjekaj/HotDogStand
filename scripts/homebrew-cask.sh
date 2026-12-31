@@ -28,10 +28,10 @@ cask "hotdogstand" do
   version "${VERSION}"
   sha256 "${SHA}"
 
-  url "https://github.com/Stiven-Gjekaj/HotDogStand/releases/download/v#{version}/${FILE}"
+  url "https://github.com/ZeroWarnings/HotDogStand/releases/download/v#{version}/${FILE}"
   name "HotDogStand"
   desc "Ticket manager on your own computer, with the look of Windows 7"
-  homepage "https://github.com/Stiven-Gjekaj/HotDogStand"
+  homepage "https://github.com/ZeroWarnings/HotDogStand"
 
   depends_on :macos
 

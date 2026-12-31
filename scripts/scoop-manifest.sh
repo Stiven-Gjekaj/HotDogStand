@@ -23,18 +23,18 @@ fi
 
 # Scoop puts the version where $version stands, and it hashes the file
 # itself.
-LATER='https://github.com/Stiven-Gjekaj/HotDogStand/releases/download/v$version'
+LATER='https://github.com/ZeroWarnings/HotDogStand/releases/download/v$version'
 
 cat <<EOF2
 {
     "version": "${VERSION}",
     "description": "A ticket manager on your own computer, with the look of Windows 7",
-    "homepage": "https://github.com/Stiven-Gjekaj/HotDogStand",
+    "homepage": "https://github.com/ZeroWarnings/HotDogStand",
     "license": "GPL-3.0-or-later",
     "notes": "HotDogStand keeps your tickets in %APPDATA%\\\\HotDogStand\\\\workspace.db. An uninstall does not remove them.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Stiven-Gjekaj/HotDogStand/releases/download/v${VERSION}/${FILE}",
+            "url": "https://github.com/ZeroWarnings/HotDogStand/releases/download/v${VERSION}/${FILE}",
             "hash": "${SHA}"
         }
     },

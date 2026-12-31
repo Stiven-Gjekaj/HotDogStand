@@ -53,7 +53,7 @@ NestedInstallerFiles:
   PortableCommandAlias: hotdogstand
 Installers:
 - Architecture: x64
-  InstallerUrl: https://github.com/Stiven-Gjekaj/HotDogStand/releases/download/v${VERSION}/${FILE}
+  InstallerUrl: https://github.com/ZeroWarnings/HotDogStand/releases/download/v${VERSION}/${FILE}
   InstallerSha256: ${SHA}
 ManifestType: installer
 ManifestVersion: ${SCHEMA}
@@ -67,12 +67,12 @@ PackageLocale: en-US
 Publisher: Stiven Gjekaj
 PublisherUrl: https://github.com/Stiven-Gjekaj
 PackageName: HotDogStand
-PackageUrl: https://github.com/Stiven-Gjekaj/HotDogStand
+PackageUrl: https://github.com/ZeroWarnings/HotDogStand
 License: GPL-3.0-or-later
-LicenseUrl: https://github.com/Stiven-Gjekaj/HotDogStand/blob/main/LICENSE
+LicenseUrl: https://github.com/ZeroWarnings/HotDogStand/blob/main/LICENSE
 ShortDescription: A ticket manager on your own computer, with the look of Windows 7
 Description: HotDogStand keeps the tickets of a workspace in one SQLite file on your computer. It shows them in windows with the look of Windows 7, and exports them to JSON or CSV. It has no server and no account.
-ReleaseNotesUrl: https://github.com/Stiven-Gjekaj/HotDogStand/releases/tag/v${VERSION}
+ReleaseNotesUrl: https://github.com/ZeroWarnings/HotDogStand/releases/tag/v${VERSION}
 Tags:
 - issue-tracker
 - tickets
