@@ -4,6 +4,9 @@
 
 # Contributing to HotDogStand
 
+Read the [rules of the ZeroWarnings organization](https://github.com/ZeroWarnings/.github/blob/main/CONTRIBUTING.md) first.
+They apply to this repository too.
+
 Thank you for your interest. HotDogStand is a ticket manager on your own
 computer, with the look of Windows 7. Reports of a fault, corrections to the
 documents, and new code are all welcome.
